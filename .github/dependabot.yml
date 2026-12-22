@@ -3,12 +3,12 @@ updates:
 - package-ecosystem: npm
   directory: "/"
   schedule:
-    interval: daily
-    time: "04:00"
-  open-pull-requests-limit: 10
+    interval: monthly
+  # Disables routine version updates. Security updates are not affected by this limit.
+  open-pull-requests-limit: 0
   versioning-strategy: increase
-  ignore:
-  - dependency-name: semantic-release
-    versions:
-    - 17.4.0
-    - 17.4.1
+  groups:
+    security:
+      applies-to: security-updates
+      patterns:
+      - "*"
